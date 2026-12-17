@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Smart Education</string>
+    <string name="auth_brand_subtitle">স্মার্ট এডুকেশন • Academic Portal</string>
+    <string name="auth_sign_in_tab">Student Sign In</string>
+    <string name="auth_register_tab">New Registration</string>
+    <string name="auth_sign_in_headline">Welcome back, Scholar</string>
+    <string name="auth_sign_in_body">Sign in with your Google account to sync your enrolled courses, study streaks, and upcoming deadlines.</string>
+    <string name="auth_register_headline">Create your Student Profile</string>
+    <string name="auth_register_body">Verify your Google identity to register your Student ID, select your academic track, and launch your personalized dashboard.</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_register_google">Register with Google</string>
+    <string name="registration_title">Student Registration</string>
+    <string name="registration_subtitle">Complete your academic profile to personalize your Smart Education dashboard.</string>
+    <string name="action_complete_registration">Complete Registration</string>
+    <string name="action_switch_account">Switch Account</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_courses">Courses</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="error_generic_load">Unable to load your academic records. Please try again.</string>
+</resources>

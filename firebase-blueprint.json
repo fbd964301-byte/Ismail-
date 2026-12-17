@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Registered student profile and daily study progress metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the student."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student full display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student email address."
+        },
+        "studentCode": {
+          "type": "string",
+          "description": "Unique student registration ID code."
+        },
+        "academicProgram": {
+          "type": "string",
+          "description": "Academic program or major."
+        },
+        "gradeLevel": {
+          "type": "string",
+          "description": "Current grade or academic year level."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily target study duration in minutes."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Active consecutive study streak in days."
+        },
+        "totalStudyMinutes": {
+          "type": "integer",
+          "description": "Cumulative logged study minutes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "studentCode",
+        "academicProgram",
+        "gradeLevel",
+        "dailyGoalMinutes",
+        "streakDays",
+        "totalStudyMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Enrolled academic course and module completion progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner student UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Course title."
+        },
+        "code": {
+          "type": "string",
+          "description": "Course catalog code."
+        },
+        "instructor": {
+          "type": "string",
+          "description": "Course instructor name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["STEM", "Humanities", "Languages", "Arts", "Business"],
+          "description": "Academic subject category."
+        },
+        "progressPercent": {
+          "type": "integer",
+          "description": "Completion percentage from 0 to 100."
+        },
+        "completedModules": {
+          "type": "integer",
+          "description": "Number of completed modules."
+        },
+        "totalModules": {
+          "type": "integer",
+          "description": "Total modules in course."
+        },
+        "nextLessonTitle": {
+          "type": "string",
+          "description": "Title of the next upcoming lesson."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "code",
+        "instructor",
+        "category",
+        "progressPercent",
+        "completedModules",
+        "totalModules",
+        "nextLessonTitle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Upcoming assignment, quiz, lab, or reading task.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner student UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title."
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Associated course code."
+        },
+        "taskType": {
+          "type": "string",
+          "enum": ["Assignment", "Quiz", "Reading", "Lab"],
+          "description": "Category of study task."
+        },
+        "dueLabel": {
+          "type": "string",
+          "description": "Human-readable due schedule label."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated study time in minutes."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the study task is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (submitted via FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (submitted via FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "courseCode",
+        "taskType",
+        "dueLabel",
+        "estimatedMinutes",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/students/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student profile and academic registration record keyed by Firebase UID."
+    },
+    "/students/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Student-enrolled courses and module completion progress."
+    },
+    "/students/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Student study planner tasks, quizzes, and assignments."
+    }
+  }
+}
